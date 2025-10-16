@@ -1,0 +1,18 @@
+[data-brand="dev-space-labs"] {
+  --brand-primary: #10b981;
+  --brand-accent: #14b8a6;
+  --brand-bg: #06110d;
+  --brand-fg: #ecfdf5;
+  --brand-card: #0b1813;
+  --brand-muted: #0f1f19;
+  --brand-border: #0f2a21;
+  --brand-ring: #10b981;
+}
+
+.dark[data-brand="dev-space-labs"],
+.dark [data-brand="dev-space-labs"] {
+  --brand-bg: #05110c;
+  --brand-card: #0a1612;
+}
+
+

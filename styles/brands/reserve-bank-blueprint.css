@@ -1,0 +1,18 @@
+[data-brand="reserve-bank-blueprint"] {
+  --brand-primary: #2563eb;
+  --brand-accent: #0ea5e9;
+  --brand-bg: #061022;
+  --brand-fg: #eaf2ff;
+  --brand-card: #0a1630;
+  --brand-muted: #0e1e40;
+  --brand-border: #102454;
+  --brand-ring: #2563eb;
+}
+
+.dark[data-brand="reserve-bank-blueprint"],
+.dark [data-brand="reserve-bank-blueprint"] {
+  --brand-bg: #060e1d;
+  --brand-card: #0a142a;
+}
+
+

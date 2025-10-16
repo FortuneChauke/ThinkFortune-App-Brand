@@ -1,0 +1,18 @@
+[data-brand="thinkfortune-co"] {
+  --brand-primary: #283593;
+  --brand-accent: #d4af37;
+  --brand-bg: #0b0c10;
+  --brand-fg: #f5f7fa;
+  --brand-card: #111317;
+  --brand-muted: #1a1d23;
+  --brand-border: #263043;
+  --brand-ring: #d4af37;
+}
+
+.dark[data-brand="thinkfortune-co"],
+.dark [data-brand="thinkfortune-co"] {
+  --brand-bg: #0a0b0e;
+  --brand-card: #101218;
+}
+
+

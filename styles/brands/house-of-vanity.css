@@ -1,0 +1,18 @@
+[data-brand="house-of-vanity"] {
+  --brand-primary: #db2777;
+  --brand-accent: #f43f5e;
+  --brand-bg: #160912;
+  --brand-fg: #fff0f5;
+  --brand-card: #200f1a;
+  --brand-muted: #2a1522;
+  --brand-border: #3a1d2f;
+  --brand-ring: #db2777;
+}
+
+.dark[data-brand="house-of-vanity"],
+.dark [data-brand="house-of-vanity"] {
+  --brand-bg: #140810;
+  --brand-card: #1d0e17;
+}
+
+

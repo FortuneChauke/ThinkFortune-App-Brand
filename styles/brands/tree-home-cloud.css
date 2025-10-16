@@ -1,0 +1,18 @@
+[data-brand="tree-home-cloud"] {
+  --brand-primary: #7c3aed;
+  --brand-accent: #06b6d4;
+  --brand-bg: #0d0a16;
+  --brand-fg: #f3efff;
+  --brand-card: #140f22;
+  --brand-muted: #1b1630;
+  --brand-border: #2a2250;
+  --brand-ring: #7c3aed;
+}
+
+.dark[data-brand="tree-home-cloud"],
+.dark [data-brand="tree-home-cloud"] {
+  --brand-bg: #0c0914;
+  --brand-card: #120e1e;
+}
+
+

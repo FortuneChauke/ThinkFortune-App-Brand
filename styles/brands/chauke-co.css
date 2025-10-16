@@ -1,0 +1,18 @@
+[data-brand="chauke-co"] {
+  --brand-primary: #d4af37;
+  --brand-accent: #1f2937;
+  --brand-bg: #0b0b0b;
+  --brand-fg: #fafafa;
+  --brand-card: #111111;
+  --brand-muted: #1a1a1a;
+  --brand-border: #2a2a2a;
+  --brand-ring: #d4af37;
+}
+
+.dark[data-brand="chauke-co"],
+.dark [data-brand="chauke-co"] {
+  --brand-bg: #0a0b0e;
+  --brand-card: #101218;
+}
+
+
