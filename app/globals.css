@@ -1,0 +1,3354 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================================
+   1. BASE THEME - FOUNDATION
+   Core design system: fonts, colors, spacing, typography, element defaults
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1.1 Font Declarations
+   ---------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "GT Walsheim Pro";
+  src: url("/fonts/GTWalsheimPro-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GT Walsheim Pro";
+  src: url("/fonts/GTWalsheimPro-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GT Walsheim Pro";
+  src: url("/fonts/GTWalsheimPro-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ----------------------------------------------------------------------------
+   1.2 Design Tokens - Core Variables
+   ---------------------------------------------------------------------------- */
+
+:root {
+  /* Color Scale - Golden Earth Palette */
+  --golden-50: #faf8f3;
+  --golden-100: #f5f0e6;
+  --golden-200: #ebe0c7;
+  --golden-300: #ddc89d;
+  --golden-400: #d4b57f;
+  --golden-500: #c9a961; /* Base Golden Earth */
+  --golden-600: #b89448;
+  --golden-700: #9a7a38;
+  --golden-800: #7d6330;
+  --golden-900: #665129;
+
+  /* Spacing Scale */
+  --spacing-1: 0.25rem; /* 4px */
+  --spacing-2: 0.5rem; /* 8px */
+  --spacing-3: 0.75rem; /* 12px */
+  --spacing-4: 1rem; /* 16px */
+  --spacing-6: 1.5rem; /* 24px */
+  --spacing-8: 2rem; /* 32px */
+  --spacing-12: 3rem; /* 48px */
+  --spacing-16: 4rem; /* 64px */
+  --spacing-24: 6rem; /* 96px */
+  --spacing-32: 8rem; /* 128px */
+
+  /* Border Radius Scale */
+  --radius-none: 0px;
+  --radius-subtle: 2px;
+  --radius-soft: 4px;
+  --radius-round: 9999px;
+  --radius: var(--radius-soft);
+
+  /* Z-Index Scale */
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-fixed: 1200;
+  --z-modal-backdrop: 1300;
+  --z-modal-content: 1400;
+  --z-popover: 1500;
+  --z-tooltip: 1600;
+  --z-toast: 1700;
+
+  /* Motion Tokens */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --easing: cubic-bezier(0.4, 0.0, 0.2, 1);
+
+  /* Micro-Interaction Tokens */
+  --animation-button-press: scale(0.98);
+  --animation-card-lift: translateY(-4px);
+  --animation-tooltip-slide: translateY(-8px);
+  --animation-shimmer-duration: 1.5s;
+  --animation-spinner-duration: 800ms;
+}
+
+/* ----------------------------------------------------------------------------
+   1.3 Base Layer - Element Defaults
+   ---------------------------------------------------------------------------- */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    position: relative;
+    overflow-x: hidden;
+    font-family: "GT Walsheim Pro", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Heading Typography */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+  }
+
+  /* Enhanced Accessibility - Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* Disable parallax and 3D transforms */
+    .parallax-float,
+    .parallax-slow,
+    .parallax-medium,
+    .parallax-fast,
+    .glass-depth-parallax,
+    .morph-shape,
+    .morph-scale {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    /* Simplify complex animations */
+    .liquid-ripple::after,
+    .liquid-ripple-multi,
+    .glass-refract,
+    .glass-refract-wave::before,
+    .glass-iridescent::before,
+    .haptic-ring::after {
+      animation: none !important;
+    }
+
+    /* Keep essential feedback but simplify */
+    .btn-press:active,
+    .button-press:active {
+      transform: scale(0.98);
+      transition: transform 0.1s ease;
+    }
+
+    .card-lift:hover {
+      transform: translateY(-2px);
+      transition: transform 0.1s ease;
+    }
+  }
+
+  /* Enhanced Accessibility - High Contrast Mode */
+  @media (prefers-contrast: high) {
+    * {
+      border-width: 2px;
+    }
+
+    .glass-frosted,
+    .glass-liquid,
+    .glass-subtle,
+    .glass-intense {
+      backdrop-filter: none;
+      background: var(--card);
+      border: 2px solid var(--border);
+    }
+
+    button,
+    a,
+    [role="button"] {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  /* Enhanced Accessibility - Focus Visible */
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-subtle);
+  }
+
+  /* Enhanced Accessibility - Skip Links */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: var(--radius);
+    z-index: 9999;
+    transition: top 0.2s ease;
+  }
+
+  .skip-link:focus {
+    top: 0;
+  }
+
+  /* Custom Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+    border-radius: var(--radius-subtle);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: var(--radius-round);
+    border: 2px solid var(--background);
+    transition: background 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--hover);
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Firefox Scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) var(--background);
+  }
+
+  /* Custom Scrollbar Variant */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: var(--card);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: var(--radius-round);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--hover);
+  }
+
+  /* Prevent Layout Shifts */
+  .bg-organic-blobs {
+    overflow: hidden;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   1.4 Typography Utilities
+   ---------------------------------------------------------------------------- */
+
+@layer utilities {
+  .text-fluid-h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .text-fluid-h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .text-fluid-h3 {
+    font-size: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .text-fluid-body {
+    font-size: clamp(0.875rem, 2vw, 1rem);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   1.5 Responsive Utilities
+   ---------------------------------------------------------------------------- */
+
+@layer utilities {
+  /* Extra Small Breakpoint */
+  @media (min-width: 375px) {
+    .xs\:flex {
+      display: flex;
+    }
+    .xs\:hidden {
+      display: none;
+    }
+  }
+
+  /* Mobile Header Optimization */
+  @media (max-width: 640px) {
+    .mobile-header-compact {
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .mobile-icon-sm {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  /* Settings Panel Mobile */
+  @media (max-width: 640px) {
+    .settings-panel-mobile {
+      left: 1rem;
+      right: 1rem;
+      width: calc(100vw - 2rem);
+      max-width: none;
+    }
+  }
+
+  /* Responsive Grid Layouts */
+  .metric-grid-responsive {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  @media (min-width: 640px) {
+    .metric-grid-responsive {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .metric-grid-responsive {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .metric-grid-responsive-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* Touch-Friendly Targets */
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Performance: Reduce Blur on Mobile */
+  @media (max-width: 768px) {
+    .mobile-blur-reduce {
+      backdrop-filter: blur(8px);
+    }
+  }
+}
+
+/* ============================================================================
+   2. APPEARANCE MODES - LIGHT & DARK THEMES
+   Color schemes, mode-specific styling, and color utilities
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   2.1 Light Mode - Default Appearance
+   ---------------------------------------------------------------------------- */
+
+:root {
+  /* Semantic Colors - Light Mode */
+  --background: #faf8f5; /* Warm cream */
+  --foreground: #1a1a1a; /* Soft black */
+  --card: #ffffff; /* Pure white for depth */
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #c9a961; /* Golden Earth */
+  --primary-foreground: #ffffff;
+  --secondary: #b87333; /* Soft Copper */
+  --secondary-foreground: #ffffff;
+  --muted: #f5f5f0; /* Warm White */
+  --muted-foreground: #6b6b60;
+  --accent: #d4af77; /* Muted Gold */
+  --accent-foreground: #1a1a1a;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: rgba(201, 169, 97, 0.2);
+  --input: rgba(201, 169, 97, 0.25);
+  --ring: #c9a961;
+
+  /* Semantic State Colors */
+  --success: #8b9b7e;
+  --success-foreground: #f5f5f0;
+  --warning: #d4a574;
+  --warning-foreground: #0a0a0a;
+  --error: #8b4049;
+  --error-foreground: #f5f5f0;
+  --info: #6b7b8c;
+  --info-foreground: #f5f5f0;
+
+  /* Interactive States */
+  --hover: rgba(201, 169, 97, 0.85);
+  --active: #c9a961;
+  --disabled: rgba(245, 245, 240, 0.4);
+  --focus: #c9a961;
+
+  /* Elevation System - Light Mode */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.15);
+  --shadow-glow: 0 0 20px rgba(201, 169, 97, 0.25);
+
+  /* Sidebar Colors - Light Mode */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-primary: #c9a961;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f5f0;
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: rgba(201, 169, 97, 0.2);
+  --sidebar-ring: #c9a961;
+
+  /* Chart Colors */
+  --chart-1: #c9a961;
+  --chart-2: #b87333;
+  --chart-3: #d4af77;
+  --chart-4: #1a1a1a;
+  --chart-5: #f5f5f0;
+}
+
+/* ----------------------------------------------------------------------------
+   2.2 Dark Mode - Alternative Appearance
+   ---------------------------------------------------------------------------- */
+
+.dark {
+  /* Semantic Colors - Dark Mode */
+  --background: #0a0a0a; /* Midnight Black */
+  --foreground: #f5f5f0; /* Warm White */
+  --card: #1a1a1a; /* Deep Charcoal */
+  --card-foreground: #f5f5f0;
+  --popover: #1a1a1a;
+  --popover-foreground: #f5f5f0;
+  --primary: #c9a961; /* Golden Earth */
+  --primary-foreground: #0a0a0a;
+  --secondary: #b87333; /* Soft Copper */
+  --secondary-foreground: #f5f5f0;
+  --muted: #2a2a2a;
+  --muted-foreground: #a8a8a0;
+  --accent: #d4af77; /* Muted Gold */
+  --accent-foreground: #0a0a0a;
+  --border: rgba(201, 169, 97, 0.15);
+  --input: rgba(201, 169, 97, 0.15);
+
+  /* Elevation System - Dark Mode */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(201, 169, 97, 0.15);
+
+  /* Sidebar Colors - Dark Mode */
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #f5f5f0;
+  --sidebar-primary: #c9a961;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #f5f5f0;
+  --sidebar-border: rgba(201, 169, 97, 0.15);
+  --sidebar-ring: #c9a961;
+}
+
+/* ----------------------------------------------------------------------------
+   2.3 Tailwind Theme Integration
+   ---------------------------------------------------------------------------- */
+
+@theme inline {
+  /* Typography System */
+  --font-sans: "GT Walsheim Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-display);
+  --font-accent: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display);
+
+  /* Color Mappings */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Radius Mappings */
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Sidebar Mappings */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ----------------------------------------------------------------------------
+   2.4 Color Utilities
+   ---------------------------------------------------------------------------- */
+
+@layer utilities {
+  .bg-golden-50 {
+    background-color: var(--golden-50);
+  }
+  .bg-golden-100 {
+    background-color: var(--golden-100);
+  }
+  .bg-golden-200 {
+    background-color: var(--golden-200);
+  }
+  .bg-golden-300 {
+    background-color: var(--golden-300);
+  }
+  .bg-golden-400 {
+    background-color: var(--golden-400);
+  }
+  .bg-golden-500 {
+    background-color: var(--golden-500);
+  }
+  .bg-golden-600 {
+    background-color: var(--golden-600);
+  }
+  .bg-golden-700 {
+    background-color: var(--golden-700);
+  }
+  .bg-golden-800 {
+    background-color: var(--golden-800);
+  }
+  .bg-golden-900 {
+    background-color: var(--golden-900);
+  }
+}
+
+/* ============================================================================
+   3. SURFACE STYLES - VISUAL EFFECTS
+   Glassmorphism, card styles, borders, and material effects
+   ============================================================================ */
+
+@layer utilities {
+  /* ----------------------------------------------------------------------------
+     3.1 Card Styles - Standardized Surface Levels
+     ---------------------------------------------------------------------------- */
+
+  .card-primary {
+    @apply bg-card/80 backdrop-blur-lg border-border/50;
+  }
+
+  .card-secondary {
+    @apply bg-card/60 backdrop-blur-md border-border/40;
+  }
+
+  .card-tertiary {
+    @apply bg-card/40 backdrop-blur-sm border-border/30;
+  }
+
+  /* ----------------------------------------------------------------------------
+     3.2 Glassmorphism Variations
+     ---------------------------------------------------------------------------- */
+
+  /* Basic Glassmorphism */
+  .glass-frosted {
+    @apply bg-background/40 backdrop-blur-xl border-border/50;
+  }
+
+  .glass-liquid {
+    @apply bg-gradient-to-br from-primary/20 via-background/60 to-secondary/20 backdrop-blur-lg border-primary/30;
+  }
+
+  .glass-subtle {
+    @apply bg-card/60 backdrop-blur-md border-border/40;
+  }
+
+  .glass-intense {
+    @apply bg-background/30 backdrop-blur-2xl border-border/60;
+  }
+
+  /* Layered Depth */
+  .glass-layer-front {
+    @apply bg-background/50 backdrop-blur-sm border-border/40;
+  }
+
+  .glass-layer-mid {
+    @apply bg-background/40 backdrop-blur-md border-border/50;
+  }
+
+  .glass-layer-back {
+    @apply bg-background/30 backdrop-blur-xl border-border/60;
+  }
+
+  /* Color Tinted */
+  .glass-tint-primary {
+    @apply bg-primary/5 backdrop-blur-lg border-primary/20;
+  }
+
+  .glass-tint-secondary {
+    @apply bg-secondary/5 backdrop-blur-lg border-secondary/20;
+  }
+
+  .glass-tint-accent {
+    @apply bg-accent/5 backdrop-blur-lg border-accent/20;
+  }
+
+  /* Contextual Variations */
+  .glass-heavy-frost {
+    @apply bg-background/35 backdrop-blur-2xl border-border/70;
+  }
+
+  .glass-light-mist {
+    @apply bg-background/70 border-border/30;
+    backdrop-filter: blur(2px);
+  }
+
+  .glass-crystal-clear {
+    @apply bg-background/80 backdrop-blur-sm border-2 border-border/80;
+  }
+
+  /* Enhanced Liquid Effects */
+  .glass-liquid-enhanced {
+    position: relative;
+    backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+      linear-gradient(225deg, rgba(201, 169, 97, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 30% 30%, rgba(201, 169, 97, 0.12), transparent 60%), rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(201, 169, 97, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0
+      rgba(0, 0, 0, 0.1);
+  }
+
+  .glass-liquid-caustic-enhanced {
+    position: relative;
+    backdrop-filter: blur(20px) saturate(150%);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(201, 169, 97, 0.25);
+    overflow: hidden;
+  }
+
+  .glass-liquid-caustic-enhanced::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(201, 169, 97, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(212, 175, 119, 0.12) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(184, 115, 51, 0.08) 0%, transparent 50%);
+    animation: causticFlow 8s ease-in-out infinite;
+    pointer-events: none;
+    filter: blur(30px);
+    mix-blend-mode: screen;
+  }
+
+  .glass-frosted-textured {
+    position: relative;
+    backdrop-filter: blur(16px) saturate(120%);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(201, 169, 97, 0.2);
+  }
+
+  .glass-frosted-textured::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .glass-liquid-wave-enhanced {
+    position: relative;
+    backdrop-filter: blur(20px) saturate(180%);
+    background: linear-gradient(135deg, rgba(201, 169, 97, 0.12), rgba(184, 115, 51, 0.08), rgba(212, 175, 119, 0.12));
+    background-size: 200% 200%;
+    animation: liquidFlow 10s ease infinite;
+    border: 1px solid rgba(201, 169, 97, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-liquid-wave-enhanced::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.15) 50%, transparent 70%);
+    background-size: 200% 100%;
+    animation: waveShine 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .glass-depth-parallax {
+    position: relative;
+    backdrop-filter: blur(24px);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(201, 169, 97, 0.25);
+    transform-style: preserve-3d;
+  }
+
+  .glass-depth-parallax::before,
+  .glass-depth-parallax::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .glass-depth-parallax::before {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    transform: translateZ(1px);
+  }
+
+  .glass-depth-parallax::after {
+    background: linear-gradient(225deg, rgba(201, 169, 97, 0.08) 0%, transparent 50%);
+    transform: translateZ(2px);
+  }
+
+  .glass-liquid-depth {
+    @apply bg-gradient-to-br from-primary/10 via-background/70 to-secondary/10 backdrop-blur-lg border-primary/20;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* ----------------------------------------------------------------------------
+     3.3 Glass Highlights & Reflections
+     ---------------------------------------------------------------------------- */
+
+  .glass-highlight-top {
+    position: relative;
+  }
+
+  .glass-highlight-top::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1), transparent);
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .glass-highlight-edge {
+    position: relative;
+  }
+
+  .glass-highlight-edge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 50%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glass-header {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  }
+
+  /* ----------------------------------------------------------------------------
+     3.4 Glass Borders - Gradient & Animated
+     ---------------------------------------------------------------------------- */
+
+  .glass-border-gradient {
+    position: relative;
+    border: none;
+  }
+
+  .glass-border-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glass-border-animated {
+    position: relative;
+    border: none;
+    overflow: hidden;
+  }
+
+  .glass-border-animated::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: conic-gradient(from 0deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+    border-radius: inherit;
+    animation: rotateBorder 4s linear infinite;
+    z-index: -1;
+  }
+
+  .glass-border-animated::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background: var(--background);
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  .glass-border-flow {
+    position: relative;
+    border: none;
+    overflow: hidden;
+  }
+
+  .glass-border-flow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+    background-size: 200% 100%;
+    animation: borderFlow 3s linear infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glass-border-shimmer {
+    position: relative;
+    border: 1px solid rgba(201, 169, 97, 0.3);
+    overflow: hidden;
+  }
+
+  .glass-border-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+    transform: translateX(-100%);
+    animation: shimmerSweep 2.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .glass-border-pulse {
+    position: relative;
+    border: 1px solid var(--primary);
+    animation: borderPulse 2s ease-in-out infinite;
+  }
+
+  /* ----------------------------------------------------------------------------
+     3.5 Elevation & Shadows
+     ---------------------------------------------------------------------------- */
+
+  .shadow-sm {
+    box-shadow: var(--shadow-sm);
+  }
+
+  .shadow-md {
+    box-shadow: var(--shadow-md);
+  }
+
+  .shadow-lg {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+/* ============================================================================
+   4. BACKGROUND EFFECTS - ENVIRONMENTAL STYLING
+   Mesh gradients, grids, blobs, and atmospheric effects
+   ============================================================================ */
+
+@layer utilities {
+  /* ----------------------------------------------------------------------------
+     4.1 Mesh Gradient Backgrounds
+     ---------------------------------------------------------------------------- */
+
+  .bg-mesh-gradient {
+    position: relative;
+    background: radial-gradient(circle at 20% 30%, rgba(201, 169, 97, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(212, 175, 119, 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(184, 115, 51, 0.08) 0%, transparent 60%),
+      radial-gradient(circle at 10% 80%, rgba(201, 169, 97, 0.1) 0%, transparent 40%);
+    background-size: 200% 200%, 200% 200%, 200% 200%, 200% 200%;
+    animation: meshGradient 20s ease-in-out infinite;
+  }
+
+  /* ----------------------------------------------------------------------------
+     4.2 Grid Overlay Backgrounds
+     ---------------------------------------------------------------------------- */
+
+  .bg-grid-overlay {
+    position: relative;
+    background-image: radial-gradient(circle, rgba(201, 169, 97, 0.15) 1px, transparent 1px);
+    background-size: 24px 24px;
+    animation: gridPulse 4s ease-in-out infinite;
+  }
+
+  /* ----------------------------------------------------------------------------
+     4.3 Organic Blob Backgrounds
+     ---------------------------------------------------------------------------- */
+
+  .bg-organic-blobs {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bg-blob-layer-1,
+  .bg-blob-layer-2,
+  .bg-blob-layer-3 {
+    position: absolute;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    filter: blur(60px);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bg-blob-layer-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(201, 169, 97, 0.4), transparent 70%);
+    top: -100px;
+    left: -100px;
+    animation: blobFloat1 25s ease-in-out infinite, blobMorph 15s ease-in-out infinite;
+  }
+
+  .bg-blob-layer-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(212, 175, 119, 0.35), transparent 70%);
+    bottom: -150px;
+    right: -150px;
+    animation: blobFloat2 30s ease-in-out infinite, blobMorph 18s ease-in-out infinite reverse;
+  }
+
+  .bg-blob-layer-3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(184, 115, 51, 0.3), transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: blobFloat3 28s ease-in-out infinite, blobMorph 20s ease-in-out infinite;
+  }
+
+  /* ----------------------------------------------------------------------------
+     4.4 Color Zone Backgrounds
+     ---------------------------------------------------------------------------- */
+
+  .bg-zone-warm {
+    background: linear-gradient(135deg, rgba(201, 169, 97, 0.05) 0%, transparent 50%, rgba(184, 115, 51, 0.05) 100%);
+  }
+
+  .bg-zone-cool {
+    background: linear-gradient(135deg, rgba(107, 123, 140, 0.05) 0%, transparent 50%, rgba(212, 175, 119, 0.05) 100%);
+  }
+
+  .bg-zone-neutral {
+    background: linear-gradient(135deg, rgba(245, 245, 240, 0.05) 0%, transparent 50%, rgba(26, 26, 26, 0.02) 100%);
+  }
+
+  .bg-zone-accent {
+    background: linear-gradient(135deg, rgba(212, 175, 119, 0.08) 0%, transparent 50%, rgba(201, 169, 97, 0.08) 100%);
+  }
+
+  /* ----------------------------------------------------------------------------
+     4.5 Glassmorphism Layer Backgrounds
+     ---------------------------------------------------------------------------- */
+
+  .bg-glassmorphism-layer {
+    position: relative;
+    backdrop-filter: blur(12px) saturate(150%);
+  }
+
+  .bg-glassmorphism-layer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+      linear-gradient(225deg, rgba(201, 169, 97, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+/* ============================================================================
+   5. MOTION & ANIMATIONS - DYNAMICS
+   Keyframes, transitions, and interaction utilities
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   5.1 Keyframe Animations
+   ---------------------------------------------------------------------------- */
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Liquid Flow */
+@keyframes liquidFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Mesh Gradient Animation */
+@keyframes meshGradient {
+  0%,
+  100% {
+    background-position: 0% 50%, 100% 50%, 50% 0%, 50% 100%;
+  }
+  25% {
+    background-position: 100% 50%, 0% 50%, 50% 100%, 50% 0%;
+  }
+  50% {
+    background-position: 50% 100%, 50% 0%, 0% 50%, 100% 50%;
+  }
+  75% {
+    background-position: 50% 0%, 50% 100%, 100% 50%, 0% 50%;
+  }
+}
+
+/* Organic Blob Animations */
+@keyframes blobFloat1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.1) rotate(120deg);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9) rotate(240deg);
+  }
+}
+
+@keyframes blobFloat2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(-40px, 30px) scale(0.9) rotate(-120deg);
+  }
+  66% {
+    transform: translate(20px, -40px) scale(1.1) rotate(-240deg);
+  }
+}
+
+@keyframes blobFloat3 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(25px, 35px) scale(1.05) rotate(90deg);
+  }
+  66% {
+    transform: translate(-30px, -25px) scale(0.95) rotate(180deg);
+  }
+}
+
+@keyframes blobMorph {
+  0%,
+  100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+}
+
+/* Grid Pulse */
+@keyframes gridPulse {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Ripple Effect */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(20);
+    opacity: 0;
+  }
+}
+
+/* Border Animations */
+@keyframes rotateBorder {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes borderFlow {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200% 0%;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes borderPulse {
+  0%,
+  100% {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 rgba(201, 169, 97, 0);
+  }
+  50% {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 20px rgba(201, 169, 97, 0.4);
+  }
+}
+
+/* Parallax Scroll Effects */
+@keyframes parallaxFloat {
+  0%,
+  100% {
+    transform: translateY(0) translateZ(0);
+  }
+  50% {
+    transform: translateY(-20px) translateZ(10px);
+  }
+}
+
+@keyframes parallaxDepth {
+  0% {
+    transform: translateZ(0) scale(1);
+  }
+  100% {
+    transform: translateZ(50px) scale(1.05);
+  }
+}
+
+/* Magnetic Cursor Effects */
+@keyframes magneticPull {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(var(--magnetic-x, 0), var(--magnetic-y, 0));
+  }
+}
+
+/* Morphing Transitions */
+@keyframes morphShape {
+  0% {
+    border-radius: 20% 80% 60% 40% / 70% 30% 70% 30%;
+  }
+  25% {
+    border-radius: 80% 20% 40% 60% / 30% 70% 30% 70%;
+  }
+  50% {
+    border-radius: 60% 40% 20% 80% / 50% 50% 50% 50%;
+  }
+  75% {
+    border-radius: 40% 60% 80% 20% / 70% 30% 70% 30%;
+  }
+  100% {
+    border-radius: 20% 80% 60% 40% / 70% 30% 70% 30%;
+  }
+}
+
+@keyframes morphScale {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  33% {
+    transform: scale(1.1) rotate(5deg);
+  }
+  66% {
+    transform: scale(0.9) rotate(-5deg);
+  }
+}
+
+/* Stagger Reveal Patterns */
+@keyframes cascadeReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes waveReveal {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px) rotateY(-15deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg);
+  }
+}
+
+/* Scroll-Linked Animations */
+@keyframes scrollProgress {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@keyframes scrollFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Velocity-Based Animations */
+@keyframes velocityTrail {
+  0% {
+    transform: translateX(0) scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100px) scaleX(0.5);
+    opacity: 0;
+  }
+}
+
+/* Orchestrated Page Transitions */
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.98);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes pageExit {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px) scale(1.02);
+    filter: blur(5px);
+  }
+}
+
+/* Gesture-Based Animations */
+@keyframes swipeLeft {
+  0% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-200px) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes swipeRight {
+  0% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(200px) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes elasticBounce {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.15);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Magnetic Cursor Effects */
+@keyframes causticFlow {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  33% {
+    transform: translate(10%, -5%) scale(1.1);
+    opacity: 0.8;
+  }
+  66% {
+    transform: translate(-5%, 10%) scale(0.95);
+    opacity: 0.7;
+  }
+}
+
+/* Wave Shine Effect */
+@keyframes waveShine {
+  0%,
+  100% {
+    background-position: -100% 0;
+    opacity: 0;
+  }
+  50% {
+    background-position: 200% 0;
+    opacity: 1;
+  }
+}
+
+/* Adding advanced liquid and glass effect keyframes */
+
+/* Liquid Ripple Effect */
+@keyframes liquidRipple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes liquidRippleMulti {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 169, 97, 0.4), 0 0 0 0 rgba(201, 169, 97, 0.4), 0 0 0 0 rgba(201, 169, 97, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(201, 169, 97, 0), 0 0 0 40px rgba(201, 169, 97, 0), 0 0 0 60px rgba(201, 169, 97, 0);
+  }
+}
+
+/* Refraction Distortion */
+@keyframes refract {
+  0%,
+  100% {
+    filter: hue-rotate(0deg) saturate(100%);
+    transform: translateZ(0);
+  }
+  50% {
+    filter: hue-rotate(5deg) saturate(120%);
+    transform: translateZ(10px);
+  }
+}
+
+@keyframes refractionWave {
+  0% {
+    clip-path: circle(0% at 50% 50%);
+    filter: blur(0px);
+  }
+  50% {
+    clip-path: circle(50% at 50% 50%);
+    filter: blur(2px);
+  }
+  100% {
+    clip-path: circle(100% at 50% 50%);
+    filter: blur(0px);
+  }
+}
+
+/* Condensation Effect */
+@keyframes condensation {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+}
+
+@keyframes condensationDrip {
+  0% {
+    transform: translateY(0) scaleY(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(100px) scaleY(1.5);
+    opacity: 0;
+  }
+}
+
+/* Liquid Fill Animation */
+@keyframes liquidFill {
+  0% {
+    height: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    height: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes liquidWave {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(-5px) translateY(-2px);
+  }
+  50% {
+    transform: translateX(0) translateY(-4px);
+  }
+  75% {
+    transform: translateX(5px) translateY(-2px);
+  }
+}
+
+/* Glass Shatter Effect */
+@keyframes shatter {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2) rotate(5deg);
+  }
+}
+
+@keyframes shatterFragment {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--tr, 0deg));
+    opacity: 0;
+  }
+}
+
+@keyframes crackSpread {
+  0% {
+    clip-path: circle(0% at var(--crack-x, 50%) var(--crack-y, 50%));
+  }
+  100% {
+    clip-path: circle(150% at var(--crack-x, 50%) var(--crack-y, 50%));
+  }
+}
+
+/* Depth of Field Blur */
+@keyframes depthBlur {
+  0%,
+  100% {
+    filter: blur(0px);
+    transform: translateZ(0);
+  }
+  50% {
+    filter: blur(4px);
+    transform: translateZ(-20px);
+  }
+}
+
+@keyframes focusShift {
+  0% {
+    filter: blur(8px);
+    opacity: 0.6;
+  }
+  50% {
+    filter: blur(0px);
+    opacity: 1;
+  }
+  100% {
+    filter: blur(8px);
+    opacity: 0.6;
+  }
+}
+
+/* Iridescent Glass */
+@keyframes iridescence {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes iridescentShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Frosted Glass Patterns */
+@keyframes frostSpread {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes frostCrystals {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+  }
+}
+
+/* Adding interaction pattern keyframes */
+
+/* Haptic Feedback Indicators */
+@keyframes hapticPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hapticRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes hapticVibrate {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+/* Drag and Drop States */
+@keyframes dragFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+@keyframes dragGhost {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes dropZonePulse {
+  0%,
+  100% {
+    border-color: var(--primary);
+    background: rgba(201, 169, 97, 0.05);
+  }
+  50% {
+    border-color: var(--primary);
+    background: rgba(201, 169, 97, 0.15);
+  }
+}
+
+@keyframes dropZoneExpand {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Loading Skeletons */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes skeletonPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes skeletonWave {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Pull to Refresh */
+@keyframes pullRefreshSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pullRefreshBounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.1);
+  }
+}
+
+@keyframes pullRefreshElastic {
+  0% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.5);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pullRefreshRelease {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-50px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Swipe Gestures */
+@keyframes swipeIndicatorLeft {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+}
+
+@keyframes swipeIndicatorRight {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+}
+
+@keyframes swipeProgress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes swipeReveal {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(var(--swipe-distance, 100px));
+  }
+}
+
+/* Button States */
+@keyframes buttonSuccess {
+  0% {
+    background: var(--primary);
+  }
+  50% {
+    background: var(--success);
+    transform: scale(1.05);
+  }
+  100% {
+    background: var(--success);
+    transform: scale(1);
+  }
+}
+
+@keyframes buttonError {
+  0% {
+    background: var(--primary);
+  }
+  50% {
+    background: var(--error);
+    transform: scale(1.05);
+  }
+  100% {
+    background: var(--error);
+    transform: scale(1);
+  }
+}
+
+@keyframes buttonLoading {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Tooltip Animations */
+@keyframes tooltipSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tooltipSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Progress Indicators */
+@keyframes progressFill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: var(--progress, 100%);
+  }
+}
+
+@keyframes progressPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes progressIndeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   5.2 Interaction Utilities
+   ---------------------------------------------------------------------------- */
+
+@layer utilities {
+  /* Parallax Effects */
+  .parallax-float {
+    animation: parallaxFloat 6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .parallax-slow {
+    transform: translateZ(-10px) scale(1.1);
+  }
+
+  .parallax-medium {
+    transform: translateZ(0);
+  }
+
+  .parallax-fast {
+    transform: translateZ(10px) scale(0.95);
+  }
+
+  /* Magnetic Cursor */
+  .magnetic {
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+  }
+
+  .magnetic:hover {
+    transform: translate(var(--magnetic-x, 0), var(--magnetic-y, 0));
+  }
+
+  /* Morphing Elements */
+  .morph-shape {
+    animation: morphShape 10s ease-in-out infinite;
+    will-change: border-radius;
+  }
+
+  .morph-scale {
+    animation: morphScale 8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* Stagger Reveal */
+  .cascade-reveal {
+    animation: cascadeReveal 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    opacity: 0;
+  }
+
+  .cascade-reveal-1 {
+    animation-delay: 0.1s;
+  }
+
+  .cascade-reveal-2 {
+    animation-delay: 0.2s;
+  }
+
+  .cascade-reveal-3 {
+    animation-delay: 0.3s;
+  }
+
+  .cascade-reveal-4 {
+    animation-delay: 0.4s;
+  }
+
+  .wave-reveal {
+    animation: waveReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    opacity: 0;
+  }
+
+  /* Scroll Progress Indicator */
+  .scroll-progress {
+    animation: scrollProgress linear;
+    animation-timeline: scroll();
+  }
+
+  /* Velocity Trail */
+  .velocity-trail::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    opacity: 0.5;
+    animation: velocityTrail 0.6s ease-out;
+    pointer-events: none;
+  }
+
+  /* Page Transitions */
+  .page-enter {
+    animation: pageEnter 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .page-exit {
+    animation: pageExit 0.6s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  /* Gesture Animations */
+  .swipe-left {
+    animation: swipeLeft 0.4s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .swipe-right {
+    animation: swipeRight 0.4s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .elastic-bounce {
+    animation: elasticBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  /* Existing interaction utilities */
+  .button-press {
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Button Interactions */
+  .btn-press {
+    transition: transform var(--duration-fast) var(--easing);
+  }
+
+  .btn-press:active {
+    transform: var(--animation-button-press);
+  }
+
+  /* Card Interactions */
+  .card-lift {
+    transition: transform var(--duration-normal) var(--easing), box-shadow var(--duration-normal) var(--easing);
+  }
+
+  .card-lift:hover {
+    transform: var(--animation-card-lift);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Shimmer Effect */
+  .shimmer {
+    animation: shimmer var(--animation-shimmer-duration) infinite linear;
+    background: linear-gradient(to right, var(--card) 0%, rgba(201, 169, 97, 0.1) 50%, var(--card) 100%);
+    background-size: 1000px 100%;
+  }
+
+  /* Adding advanced liquid and glass effect utilities */
+
+  /* Liquid Ripple Effects */
+  .liquid-ripple {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .liquid-ripple::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, rgba(201, 169, 97, 0.4), transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none;
+  }
+
+  .liquid-ripple:active::after {
+    animation: liquidRipple 0.8s ease-out;
+  }
+
+  .liquid-ripple-multi {
+    position: relative;
+    border-radius: 50%;
+  }
+
+  .liquid-ripple-multi:active {
+    animation: liquidRippleMulti 1s ease-out;
+  }
+
+  /* Refraction Effects */
+  .glass-refract {
+    animation: refract 4s ease-in-out infinite;
+    will-change: filter, transform;
+  }
+
+  .glass-refract-wave {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-refract-wave::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201, 169, 97, 0.1), rgba(212, 175, 119, 0.1));
+    animation: refractionWave 3s ease-in-out infinite;
+  }
+
+  /* Condensation Effects */
+  .glass-condensation {
+    position: relative;
+  }
+
+  .glass-condensation::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .glass-condensation::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent);
+    border-radius: 2px;
+    animation: condensationDrip 3s ease-in infinite;
+    animation-delay: 1s;
+  }
+
+  .condensation-droplet {
+    animation: condensation 4s ease-in-out infinite;
+  }
+
+  /* Liquid Fill Effects */
+  .liquid-fill {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .liquid-fill::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 0%;
+    background: linear-gradient(to top, rgba(201, 169, 97, 0.3), rgba(212, 175, 119, 0.2));
+    animation: liquidFill 2s ease-out forwards;
+  }
+
+  .liquid-fill::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -100%;
+    width: 200%;
+    height: 20px;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, 0.2), transparent);
+    animation: liquidWave 2s ease-in-out infinite;
+  }
+
+  .liquid-fill-progress {
+    position: relative;
+    overflow: hidden;
+    background: rgba(201, 169, 97, 0.1);
+  }
+
+  .liquid-fill-progress::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--fill-height, 0%);
+    background: linear-gradient(to top, var(--primary), rgba(201, 169, 97, 0.6));
+    transition: height 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* Glass Shatter Effects */
+  .glass-shatter {
+    position: relative;
+    animation: shatter 0.6s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .glass-shatter-fragment {
+    animation: shatterFragment 0.8s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .glass-crack {
+    position: relative;
+  }
+
+  .glass-crack::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at var(--crack-x, 50%) var(--crack-y, 50%),
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 30%,
+      transparent 60%
+    );
+    clip-path: circle(0% at var(--crack-x, 50%) var(--crack-y, 50%));
+    pointer-events: none;
+  }
+
+  .glass-crack:active::before {
+    animation: crackSpread 0.4s ease-out forwards;
+  }
+
+  /* Depth of Field Effects */
+  .glass-depth-blur {
+    animation: depthBlur 6s ease-in-out infinite;
+    will-change: filter, transform;
+  }
+
+  .glass-focus-shift {
+    animation: focusShift 8s ease-in-out infinite;
+  }
+
+  .glass-depth-layer-1 {
+    filter: blur(0px);
+    transform: translateZ(0);
+  }
+
+  .glass-depth-layer-2 {
+    filter: blur(2px);
+    transform: translateZ(-10px);
+    opacity: 0.9;
+  }
+
+  .glass-depth-layer-3 {
+    filter: blur(4px);
+    transform: translateZ(-20px);
+    opacity: 0.8;
+  }
+
+  /* Iridescent Glass Effects */
+  .glass-iridescent {
+    position: relative;
+    background: linear-gradient(
+      135deg,
+      rgba(201, 169, 97, 0.2),
+      rgba(212, 175, 119, 0.2),
+      rgba(184, 115, 51, 0.2),
+      rgba(201, 169, 97, 0.2)
+    );
+    background-size: 200% 200%;
+    animation: iridescentShift 6s ease-in-out infinite;
+  }
+
+  .glass-iridescent::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    animation: iridescence 10s linear infinite;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  .glass-iridescent-shift {
+    background: linear-gradient(135deg, #c9a961, #d4af77, #b87333, #c9a961);
+    background-size: 400% 400%;
+    animation: iridescentShift 8s ease-in-out infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Frosted Glass Patterns */
+  .glass-frost-pattern {
+    position: relative;
+    backdrop-filter: blur(12px);
+  }
+
+  .glass-frost-pattern::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 10 L60 30 L80 30 L65 45 L70 65 L50 50 L30 65 L35 45 L20 30 L40 30 Z' fill='rgba(255,255,255,0.1)' /%3E%3C/svg%3E");
+    background-size: 50px 50px;
+    opacity: 0.3;
+    animation: frostCrystals 20s linear infinite;
+    pointer-events: none;
+  }
+
+  .glass-frost-spread {
+    animation: frostSpread 1.5s ease-out forwards;
+  }
+
+  .glass-frost-textured-enhanced {
+    position: relative;
+    backdrop-filter: blur(16px) saturate(120%);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(201, 169, 97, 0.2);
+  }
+
+  .glass-frost-textured-enhanced::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  /* Adding new interaction pattern utilities */
+
+  /* Haptic Feedback Indicators */
+  .haptic-pulse {
+    animation: hapticPulse 0.3s ease-out;
+  }
+
+  .haptic-ring {
+    position: relative;
+  }
+
+  .haptic-ring::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--primary);
+    border-radius: inherit;
+    animation: hapticRing 0.6s ease-out;
+    pointer-events: none;
+  }
+
+  .haptic-vibrate {
+    animation: hapticVibrate 0.3s ease-in-out;
+  }
+
+  .haptic-feedback {
+    position: relative;
+  }
+
+  .haptic-feedback:active::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 169, 97, 0.3), transparent 70%);
+    animation: hapticRing 0.6s ease-out;
+    pointer-events: none;
+  }
+
+  /* Drag and Drop States */
+  .draggable {
+    cursor: grab;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .draggable:active {
+    cursor: grabbing;
+  }
+
+  .dragging {
+    animation: dragFloat 0.6s ease-in-out infinite;
+    opacity: 0.9;
+    z-index: 1000;
+    cursor: grabbing;
+  }
+
+  .drag-ghost {
+    animation: dragGhost 0.3s ease-out forwards;
+    pointer-events: none;
+  }
+
+  .drop-zone {
+    position: relative;
+    border: 2px dashed var(--border);
+    transition: all 0.3s ease;
+  }
+
+  .drop-zone-active {
+    animation: dropZonePulse 1s ease-in-out infinite;
+    border-style: solid;
+  }
+
+  .drop-zone-hover {
+    animation: dropZoneExpand 0.3s ease-out;
+    border-color: var(--primary);
+    background: rgba(201, 169, 97, 0.1);
+  }
+
+  .drop-indicator {
+    position: absolute;
+    height: 2px;
+    background: var(--primary);
+    left: 0;
+    right: 0;
+    transition: top 0.2s ease;
+  }
+
+  .drop-indicator::before,
+  .drop-indicator::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--primary);
+    border-radius: 50%;
+    top: -2px;
+  }
+
+  .drop-indicator::before {
+    left: 0;
+  }
+
+  .drop-indicator::after {
+    right: 0;
+  }
+
+  /* Loading Skeletons */
+  .skeleton {
+    background: linear-gradient(90deg, var(--muted) 0%, var(--muted-foreground) / 10 50%, var(--muted) 100%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.5s ease-in-out infinite;
+    border-radius: var(--radius);
+  }
+
+  .skeleton-pulse {
+    background: var(--muted);
+    animation: skeletonPulse 1.5s ease-in-out infinite;
+    border-radius: var(--radius);
+  }
+
+  .skeleton-wave {
+    position: relative;
+    background: var(--muted);
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .skeleton-wave::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: skeletonWave 1.5s ease-in-out infinite;
+  }
+
+  .skeleton-text {
+    height: 1em;
+    margin-bottom: 0.5em;
+  }
+
+  .skeleton-text:last-child {
+    width: 80%;
+  }
+
+  .skeleton-circle {
+    border-radius: 50%;
+    aspect-ratio: 1;
+  }
+
+  .skeleton-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  /* Pull to Refresh */
+  .pull-refresh-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pull-refresh-indicator {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    transition: top 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .pull-refresh-pulling .pull-refresh-indicator {
+    top: 10px;
+  }
+
+  .pull-refresh-releasing .pull-refresh-indicator {
+    animation: pullRefreshBounce 0.6s ease-out;
+  }
+
+  .pull-refresh-refreshing .pull-refresh-indicator {
+    top: 10px;
+    animation: pullRefreshSpin 1s linear infinite;
+  }
+
+  .pull-refresh-elastic {
+    animation: pullRefreshElastic 0.3s ease-out;
+  }
+
+  .pull-refresh-release {
+    animation: pullRefreshRelease 0.4s ease-out forwards;
+  }
+
+  /* Swipe Gestures */
+  .swipeable {
+    position: relative;
+    touch-action: pan-y;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .swipe-left-indicator {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: swipeIndicatorLeft 1.5s ease-in-out infinite;
+  }
+
+  .swipe-right-indicator {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: swipeIndicatorRight 1.5s ease-in-out infinite;
+  }
+
+  .swipe-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--primary);
+    animation: swipeProgress 0.3s ease-out forwards;
+  }
+
+  .swipe-reveal-left {
+    animation: swipeReveal 0.3s ease-out forwards;
+    --swipe-distance: -100px;
+  }
+
+  .swipe-reveal-right {
+    animation: swipeReveal 0.3s ease-out forwards;
+    --swipe-distance: 100px;
+  }
+
+  .swipe-actions {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1rem;
+  }
+
+  .swipe-actions-left {
+    left: 0;
+    transform: translateX(-100%);
+  }
+
+  .swipe-actions-right {
+    right: 0;
+    transform: translateX(100%);
+  }
+
+  /* Button States */
+  .btn-success {
+    animation: buttonSuccess 0.6s ease-out forwards;
+  }
+
+  .btn-error {
+    animation: buttonError 0.6s ease-out forwards;
+  }
+
+  .btn-loading {
+    position: relative;
+    pointer-events: none;
+    color: transparent;
+  }
+
+  .btn-loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: buttonLoading 0.6s linear infinite;
+  }
+
+  /* Tooltip Animations */
+  .tooltip-slide-up {
+    animation: tooltipSlideUp 0.2s ease-out;
+  }
+
+  .tooltip-slide-down {
+    animation: tooltipSlideDown 0.2s ease-out;
+  }
+
+  /* Progress Indicators */
+  .progress-fill {
+    animation: progressFill 1s ease-out forwards;
+  }
+
+  .progress-pulse {
+    animation: progressPulse 1.5s ease-in-out infinite;
+  }
+
+  .progress-indeterminate {
+    position: relative;
+    overflow: hidden;
+    background: var(--muted);
+  }
+
+  .progress-indeterminate::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--primary);
+    animation: progressIndeterminate 1.5s ease-in-out infinite;
+  }
+
+  /* Focus Visible States */
+  .focus-ring {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: outline-color 0.2s ease;
+  }
+
+  .focus-ring:focus-visible {
+    outline-color: var(--ring);
+  }
+
+  /* Active States */
+  .active-scale:active {
+    transform: scale(0.95);
+  }
+
+  .active-brightness:active {
+    filter: brightness(0.9);
+  }
+
+  /* Hover States */
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+
+  /* Disabled States */
+  .disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+
+  /* Loading States */
+  .loading {
+    position: relative;
+    pointer-events: none;
+  }
+
+  .loading::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(2px);
+    border-radius: inherit;
+    z-index: 1;
+  }
+
+  .loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    border: 3px solid var(--primary);
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: buttonLoading 0.8s linear infinite;
+    z-index: 2;
+  }
+
+  /* Adding Accessibility & Performance Utilities */
+
+  /* ============================================================================
+     ACCESSIBILITY UTILITIES
+     Screen readers, focus management, keyboard navigation
+     ============================================================================ */
+
+  /* Screen Reader Only */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .sr-only-focusable:focus,
+  .sr-only-focusable:active {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  /* Focus Management */
+  .focus-visible-only:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  .focus-ring-inset:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  .focus-ring-offset:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+
+  .focus-ring-primary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .focus-ring-accent:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Keyboard Navigation */
+  .keyboard-only:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  .keyboard-only:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Skip Navigation */
+  .skip-to-content {
+    position: absolute;
+    left: -9999px;
+    z-index: 999;
+    padding: 1rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    text-decoration: none;
+    border-radius: var(--radius);
+  }
+
+  .skip-to-content:focus {
+    left: 1rem;
+    top: 1rem;
+  }
+
+  /* ARIA Live Regions */
+  .live-region-polite {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  [aria-live="polite"],
+  [aria-live="assertive"] {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* High Contrast Mode Support */
+  @media (prefers-contrast: high) {
+    .high-contrast-border {
+      border: 2px solid currentColor;
+    }
+
+    .high-contrast-outline {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  /* Reduced Transparency */
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-frosted,
+    .glass-liquid,
+    .glass-subtle,
+    .glass-intense,
+    .glass-layer-front,
+    .glass-layer-mid,
+    .glass-layer-back {
+      backdrop-filter: none;
+      background: var(--card);
+    }
+  }
+
+  /* ============================================================================
+     PERFORMANCE UTILITIES
+     GPU acceleration, will-change, intersection observers
+     ============================================================================ */
+
+  /* GPU Acceleration */
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  .gpu-accelerated-opacity {
+    will-change: opacity, transform;
+  }
+
+  .gpu-accelerated-all {
+    will-change: transform, opacity, filter;
+  }
+
+  /* Transform 3D for GPU */
+  .transform-3d {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+
+  .transform-3d-child {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  /* Will Change Optimization */
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  .will-change-opacity {
+    will-change: opacity;
+  }
+
+  .will-change-scroll {
+    will-change: scroll-position;
+  }
+
+  .will-change-contents {
+    will-change: contents;
+  }
+
+  .will-change-auto {
+    will-change: auto;
+  }
+
+  /* Contain Layout */
+  .contain-layout {
+    contain: layout;
+  }
+
+  .contain-paint {
+    contain: paint;
+  }
+
+  .contain-size {
+    contain: size;
+  }
+
+  .contain-strict {
+    contain: strict;
+  }
+
+  .contain-content {
+    contain: content;
+  }
+
+  /* Content Visibility */
+  .content-visibility-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 500px;
+  }
+
+  .content-visibility-hidden {
+    content-visibility: hidden;
+  }
+
+  .content-visibility-visible {
+    content-visibility: visible;
+  }
+
+  /* Intersection Observer Ready */
+  .observe-fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .observe-fade-in.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .observe-scale-in {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .observe-scale-in.is-visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .observe-slide-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .observe-slide-left.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .observe-slide-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .observe-slide-right.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Lazy Load Images */
+  .lazy-image {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .lazy-image.is-loaded {
+    opacity: 1;
+  }
+
+  .lazy-image-blur {
+    filter: blur(10px);
+    transition: filter 0.6s ease;
+  }
+
+  .lazy-image-blur.is-loaded {
+    filter: blur(0);
+  }
+
+  /* Performance Hints */
+  .optimize-legibility {
+    text-rendering: optimizeLegibility;
+  }
+
+  .optimize-speed {
+    text-rendering: optimizeSpeed;
+  }
+
+  .optimize-precision {
+    text-rendering: geometricPrecision;
+  }
+
+  /* Smooth Scrolling with Performance */
+  .smooth-scroll {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .snap-scroll-x {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .snap-scroll-y {
+    scroll-snap-type: y mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .snap-start {
+    scroll-snap-align: start;
+  }
+
+  .snap-center {
+    scroll-snap-align: center;
+  }
+
+  .snap-end {
+    scroll-snap-align: end;
+  }
+
+  /* Reduce Paint Area */
+  .isolate {
+    isolation: isolate;
+  }
+
+  /* Hardware Acceleration */
+  .hardware-accelerated {
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* Optimize Animations */
+  .optimize-animation {
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-fill-mode: both;
+  }
+
+  /* Reduce Motion Variants */
+  @media (prefers-reduced-motion: reduce) {
+    .motion-safe-only {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .motion-reduce-fade {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .motion-reduce-scale {
+      animation: none;
+      transform: scale(1);
+    }
+
+    .motion-reduce-slide {
+      animation: none;
+      transform: translateX(0) translateY(0);
+    }
+  }
+
+  /* Motion Safe Variants */
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-safe-animate {
+      animation-play-state: running;
+    }
+
+    .motion-safe-transition {
+      transition-duration: var(--duration-normal);
+    }
+  }
+
+  /* Preload Hints */
+  .preload-hint {
+    content-visibility: auto;
+  }
+
+  /* Reduce Repaints */
+  .no-repaint {
+    will-change: transform;
+    transform: translateZ(0);
+  }
+
+  /* Optimize Blur */
+  .optimize-blur {
+    filter: blur(var(--blur-amount, 10px));
+    will-change: filter;
+  }
+
+  /* Layer Promotion */
+  .promote-layer {
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+
+  /* Composite Layers */
+  .composite-layer {
+    isolation: isolate;
+    transform: translateZ(0);
+  }
+
+  /* Reduce Complexity */
+  .simplify-rendering {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+
+  /* Touch Action Optimization */
+  .touch-pan-x {
+    touch-action: pan-x;
+  }
+
+  .touch-pan-y {
+    touch-action: pan-y;
+  }
+
+  .touch-pinch-zoom {
+    touch-action: pinch-zoom;
+  }
+
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+
+  .touch-none {
+    touch-action: none;
+  }
+
+  /* Pointer Events Optimization */
+  .pointer-events-none {
+    pointer-events: none;
+  }
+
+  .pointer-events-auto {
+    pointer-events: auto;
+  }
+
+  /* User Select Optimization */
+  .select-none {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .select-text {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .select-all {
+    user-select: all;
+    -webkit-user-select: all;
+  }
+
+  /* Prevent Layout Shift */
+  .aspect-ratio-16-9 {
+    aspect-ratio: 16 / 9;
+  }
+
+  .aspect-ratio-4-3 {
+    aspect-ratio: 4 / 3;
+  }
+
+  .aspect-ratio-1-1 {
+    aspect-ratio: 1 / 1;
+  }
+
+  .aspect-ratio-21-9 {
+    aspect-ratio: 21 / 9;
+  }
+
+  /* Font Loading Optimization */
+  .font-display-swap {
+    font-display: swap;
+  }
+
+  .font-display-optional {
+    font-display: optional;
+  }
+
+  .font-display-fallback {
+    font-display: fallback;
+  }
+
+  /* Image Optimization */
+  .img-crisp {
+    image-rendering: crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+  }
+
+  .img-smooth {
+    image-rendering: smooth;
+  }
+
+  .img-pixelated {
+    image-rendering: pixelated;
+  }
+
+  /* Reduce Overdraw */
+  .reduce-overdraw {
+    background-clip: padding-box;
+  }
+
+  /* Optimize Shadows */
+  .optimize-shadow {
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+  }
+
+  /* Critical CSS */
+  .above-fold {
+    content-visibility: visible;
+  }
+
+  .below-fold {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 500px;
+  }
+
+  /* Defer Non-Critical */
+  .defer-render {
+    content-visibility: auto;
+  }
+
+  /* Optimize Gradients */
+  .optimize-gradient {
+    background-attachment: fixed;
+    will-change: background-position;
+  }
+
+  /* Reduce Composite Layers */
+  .flatten-layers {
+    transform: none;
+    will-change: auto;
+  }
+
+  /* Memory Optimization */
+  .optimize-memory {
+    contain: layout style paint;
+  }
+
+  /* Reduce JavaScript Reflow */
+  .prevent-reflow {
+    contain: layout;
+  }
+
+  /* Optimize Filters */
+  .optimize-filter {
+    will-change: filter;
+    backface-visibility: hidden;
+  }
+
+  /* Batch Animations */
+  .batch-animation {
+    animation-timing-function: steps(1, end);
+  }
+
+  /* Reduce Paint Complexity */
+  .simple-paint {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Optimize Opacity */
+  .optimize-opacity {
+    will-change: opacity;
+  }
+
+  /* Reduce Transform Complexity */
+  .simple-transform {
+    transform: translate(var(--x, 0), var(--y, 0));
+  }
+
+  /* Optimize Backdrop Filter */
+  .optimize-backdrop {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  @media (max-width: 768px) {
+    .optimize-backdrop {
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+  }
+
+  /* Reduce Animation Complexity on Mobile */
+  @media (max-width: 768px) {
+    .mobile-simple-animation {
+      animation-duration: 0.3s;
+      animation-timing-function: ease-out;
+    }
+
+    .mobile-no-blur {
+      backdrop-filter: none;
+      filter: none;
+    }
+
+    .mobile-simple-shadow {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  /* Battery Saving Mode */
+  @media (prefers-reduced-motion: reduce) {
+    .battery-save {
+      animation: none;
+      transition: none;
+      backdrop-filter: none;
+      filter: none;
+    }
+  }
+
+  /* Print Optimization */
+  @media print {
+    .print-hidden {
+      display: none;
+    }
+
+    .print-visible {
+      display: block;
+    }
+
+    .print-no-background {
+      background: none;
+      box-shadow: none;
+    }
+
+    .print-black-text {
+      color: black;
+    }
+  }
+}
